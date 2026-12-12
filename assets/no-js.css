@@ -1,14 +1,18 @@
-.game-tabs, .play-layout, .library-panel, .language-label, #privacy-button {
+.studio-band, .showcase-band, .hero-stage, .language-label, #privacy-button, .scroll-top-btn, .back-top-pill, .header-cta {
   display: none !important;
 }
-.guide {
-  border-top: 0;
-  padding-top: 26px;
+.hero-grid {
+  grid-template-columns: 1fr !important;
 }
-.guide .no-js-notice {
-  margin: 14px 0;
-  color: #636c77;
+.no-js-notice {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 18, 32, 0.12);
+  background: #f4f7fb;
+  color: #3c4658;
+  font-size: 14px;
 }
 @media (prefers-color-scheme: dark) {
-  .guide .no-js-notice { color: #aab1b9; }
+  .no-js-notice { background: #161f2e; color: #b9c5d4; border-color: rgba(243, 246, 250, 0.14); }
 }
