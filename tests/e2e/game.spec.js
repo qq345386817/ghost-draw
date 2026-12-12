@@ -4,7 +4,7 @@ import {load} from 'cheerio';
 const localePaths=JSON.parse(await readFile(new URL('../../content/site-copy.json',import.meta.url),'utf8')).map(language=>language.path);
 const errors=[];
 test.beforeEach(async({page})=>{errors.length=0;page.on('pageerror',e=>errors.push(e.message));await page.route('**/api/analytics/**',route=>route.fulfill({status:204}));});
-async function draw(page){const c=page.locator('#drawing-canvas'),r=await c.boundingBox();await page.mouse.move(r.x+r.width*.25,r.y+r.height*.3);await page.mouse.down();for(let i=0;i<70;i++)await page.mouse.move(r.x+r.width*(.5+.22*Math.cos(i/11)),r.y+r.height*(.45+.18*Math.sin(i/11)));await page.mouse.up();}
+async function draw(page){const c=page.locator('#drawing-canvas');await c.scrollIntoViewIfNeeded();const r=await c.boundingBox();await page.mouse.move(r.x+r.width*.25,r.y+r.height*.3);await page.mouse.down();for(let i=0;i<70;i++)await page.mouse.move(r.x+r.width*(.5+.22*Math.cos(i/11)),r.y+r.height*(.45+.18*Math.sin(i/11)));await page.mouse.up();}
 for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
 test(`blind draw, stable reveal, gallery and privacy ${viewport.width}`,async({page})=>{
   await page.setViewportSize(viewport);await page.goto('/zh-Hans/');await expect(page.locator('#drawing-canvas')).toBeVisible();
@@ -16,18 +16,20 @@ test(`blind draw, stable reveal, gallery and privacy ${viewport.width}`,async({p
 });}
 test('draft restore asks first and preserves title and data',async({page})=>{await page.goto('/zh-Hans/');await page.locator('#drawing-title').fill('太空里的猫');await draw(page);await page.waitForTimeout(500);await page.reload();await expect(page.getByRole('heading',{name:'继续上次的绘画？'})).toBeVisible();await page.getByRole('button',{name:'继续绘画',exact:true}).click();await expect(page.locator('#drawing-title')).toHaveValue('太空里的猫');await expect(page.locator('#canvas-status')).toContainText('1 笔');expect(errors).toEqual([]);});
 test('localized routes, SEO and mobile width',async({page})=>{await page.setViewportSize({width:390,height:844});for(const locale of localePaths){await page.goto(`/${locale?locale+'/':''}`);await expect(page.locator('#drawing-canvas')).toBeVisible();expect(await page.locator('link[rel=alternate][hreflang]').count()).toBe(localePaths.length+1);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator('body').innerText()).not.toContain('undefined');}expect(errors).toEqual([]);});
-test('real Featured payloads render and challenge retains the localized prompt',async({page})=>{await page.goto('/zh-Hans/');await expect(page.locator('#featured-preview canvas').first()).toHaveAttribute('aria-label','观看回放');expect(await page.locator('#featured-preview canvas').first().evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).filter((v,i)=>i%4!==3&&v<120).length)).toBeGreaterThan(500);await page.locator('#featured-preview .artwork-open').first().click();await expect(page.getByRole('heading',{name:'画一个幽灵正在审判一块可疑的纸杯蛋糕'})).toBeVisible();await page.getByRole('button',{name:'挑战同题',exact:true}).click();await expect(page.locator('#prompt')).toHaveText('画一个幽灵正在审判一块可疑的纸杯蛋糕');expect(errors).toEqual([]);});
+test('real Featured payloads render and challenge retains the localized prompt',async({page})=>{await page.goto('/zh-Hans/');await expect(page.locator('#featured-preview canvas').first()).toHaveAttribute('aria-label','观看回放');expect(await page.locator('#featured-preview canvas').first().evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).filter((v,i)=>i%4!==3&&v<120).length)).toBeGreaterThan(500);await page.locator('#featured-preview .artwork-open').first().click();await expect(page.getByRole('heading',{name:'画一个幽灵正在审判一块可疑的纸杯蛋糕'})).toBeVisible();await page.locator('dialog').getByRole('button',{name:'挑战同题',exact:true}).click();await expect(page.locator('#prompt')).toHaveText('画一个幽灵正在审判一块可疑的纸杯蛋糕');expect(errors).toEqual([]);});
 test('one upload is reused for repeated link sharing',async({page})=>{let uploads=0;const id='d10d0785-ef84-4d03-b79f-c1e850e72555';await page.route('**/api/replays',async route=>{uploads++;const body=route.request().postDataJSON();expect(body.payload.strokes.length).toBeGreaterThan(0);expect(body.payload.challengeID).toBe('free-drawing');await route.fulfill({status:201,json:{id,shareURL:`https://ghostdraw-api.luopeike.com/r/${id}`},headers:{'Access-Control-Allow-Origin':'*'}});});await page.goto('/zh-Hans/');await draw(page);await page.locator('#reveal').click();await expect(page.locator('dialog')).toBeVisible();await page.getByRole('button',{name:'分享链接',exact:true}).click();await expect(page.locator('.link-field')).toHaveValue(`http://127.0.0.1:8877/zh-Hans/?replay=${id}`);await page.getByRole('button',{name:'关闭',exact:true}).click();await page.getByRole('button',{name:'分享',exact:true}).click();await page.getByRole('button',{name:'分享链接',exact:true}).click();await expect(page.locator('.link-field')).toBeVisible();expect(uploads).toBe(1);expect(errors).toEqual([]);});
 test('corrupted analytics storage cannot break drawing',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('gd.analytics.queue','{}');localStorage.setItem('gd.analytics.installation','{}');});await page.goto('/zh-Hans/');await expect(page.locator('#drawing-canvas')).toBeVisible();await draw(page);await expect(page.locator('#reveal')).toBeEnabled();expect(errors).toEqual([]);});
 test('SEO content and language links are available without JavaScript',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});try{const page=await context.newPage();await page.goto('http://127.0.0.1:8877/zh-Hans/');await expect(page.locator('h1')).toContainText('免费在线盲画小游戏');await page.getByText('这个在线画画小游戏可以免费玩吗？',{exact:true}).click();await expect(page.getByText('可以。网页版免费，无需下载或注册，包含自由绘画、每日题目、本地画廊和回放分享。',{exact:true})).toBeVisible();await page.locator('footer details summary').click();await expect(page.locator('footer a[hreflang=ru]')).toBeVisible();await page.screenshot({path:'/tmp/ghostdraw-seo-no-js-mobile.png',fullPage:true});const russian=await page.locator('footer a[hreflang=ru]').getAttribute('href');expect(russian).toBe('https://ghost-draw.luopeike.com/ru/');await page.goto('http://127.0.0.1:8877'+new URL(russian).pathname);await expect(page.locator('h1')).toContainText('Рисование вслепую');}finally{await context.close();}});
 
+const docRect=locator=>locator.evaluate(el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),x:Math.round(r.x+scrollX),y:Math.round(r.y+scrollY)};});
 test('mobile tools are reachable and size popover does not move the canvas',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/zh-Hans/');
-  const canvas=page.locator('#drawing-canvas'),before=await canvas.boundingBox();
-  const action=await page.locator('#reveal').boundingBox();expect(action.y+action.height).toBeLessThan(before.y);expect(before.y+before.height).toBeLessThanOrEqual(844);
+  await page.locator('#draw-panel').scrollIntoViewIfNeeded();
+  const canvas=page.locator('#drawing-canvas'),before=await docRect(canvas);
+  const canvasBox=await canvas.boundingBox(),action=await page.locator('#reveal').boundingBox();expect(action.y+action.height).toBeLessThan(canvasBox.y);expect(canvasBox.y+canvasBox.height-action.y).toBeLessThanOrEqual(844);
   await page.locator('.size-picker summary').click();await expect(page.locator('#size')).toBeVisible();
   await page.locator('#size').fill('15');await expect(page.locator('#brush-size')).toHaveText('15');
-  expect(await canvas.boundingBox()).toEqual(before);await page.locator('.size-picker summary').press('Escape');await expect(page.locator('#size')).not.toBeVisible();
+  expect(await docRect(canvas)).toEqual(before);await page.locator('.size-picker summary').press('Escape');await expect(page.locator('#size')).not.toBeVisible();
   await page.locator('.size-picker summary').click();await page.locator('#size').focus();await page.keyboard.press('Tab');await expect(page.locator('#size')).not.toBeVisible();
   await page.getByRole('button',{name:'午夜',exact:true}).scrollIntoViewIfNeeded();await page.getByRole('button',{name:'午夜',exact:true}).click();await expect(page.getByRole('button',{name:'午夜',exact:true})).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
@@ -35,9 +37,10 @@ test('mobile tools are reachable and size popover does not move the canvas',asyn
 
 test('free and daily title fields occupy the same canvas geometry',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/zh-Hans/');
-  const canvas=page.locator('#drawing-canvas'),before=await canvas.boundingBox();
-  await page.locator('[data-mode=daily]').click();await expect(page.locator('#prompt')).toBeVisible();await expect(page.locator('.title-field')).not.toBeVisible();expect(await canvas.boundingBox()).toEqual(before);
-  await page.locator('[data-mode=free]').click();await expect(page.locator('#drawing-title')).toBeVisible();expect(await canvas.boundingBox()).toEqual(before);expect(errors).toEqual([]);
+  await page.locator('#draw-panel').scrollIntoViewIfNeeded();
+  const canvas=page.locator('#drawing-canvas'),before=await docRect(canvas);
+  await page.locator('[data-mode=daily]').click();await expect(page.locator('#prompt')).toBeVisible();await expect(page.locator('.title-field')).not.toBeVisible();expect(await docRect(canvas)).toEqual(before);
+  await page.locator('[data-mode=free]').click();await expect(page.locator('#drawing-title')).toBeVisible();expect(await docRect(canvas)).toEqual(before);expect(errors).toEqual([]);
 });
 
 test('all languages fit narrow phone and tablet workbenches',async({page})=>{
@@ -86,7 +89,7 @@ test('native App introduction fits every language and remains readable without J
       const prefix=language.path?`/${language.path}/`:'/',copy=appCopy[language.code];
       await page.goto(prefix);await expect(page.locator('#reveal')).toBeVisible();
       await expect(page.locator('#app-heading')).toHaveText(copy.heading);
-      await expect(page.locator('a[data-store-link]')).toHaveCount(1);
+      await expect(page.locator('a[data-store-link]')).toHaveCount(3);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       expect(await page.locator('.app-intro h2,.app-intro h3,.app-intro p,.app-intro .store-button').evaluateAll(elements=>elements.every(e=>e.scrollWidth<=e.clientWidth+1))).toBe(true);
       await page.getByText(copy.faq[0][0],{exact:true}).click();
@@ -98,7 +101,8 @@ test('native App introduction fits every language and remains readable without J
     }
   }
   await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:390,height:844});
-  await page.goto('/zh-Hans/help');await expect(page.locator('.app-features svg')).toHaveCount(3);
+  await page.goto('/zh-Hans/help');await expect(page.locator('.app-features .bento-card')).toHaveCount(3);
+  await expect(page.locator('.app-features .bento-icon-chip svg')).toHaveCount(3);
   await page.locator('#ios-app').screenshot({path:'/tmp/ghostdraw-app-intro-dark.png'});
   expect(errors).toEqual([]);expect(consoleErrors).toEqual([]);
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
@@ -107,7 +111,7 @@ test('native App introduction fits every language and remains readable without J
     await expect(noJS.locator('#app-heading')).toBeVisible();
     await noJS.getByText(appCopy['zh-Hans'].faq[1][0],{exact:true}).click();
     await expect(noJS.getByText(appCopy['zh-Hans'].faq[1][1],{exact:true})).toBeVisible();
-    await expect(noJS.locator('a[data-store-link]')).toHaveAttribute('href','https://apps.apple.com/app/id6773654307');
+    await expect(noJS.locator('a[data-store-link]').first()).toHaveAttribute('href','https://apps.apple.com/app/id6773654307');
   }finally{await context.close();}
 });
 
@@ -166,4 +170,42 @@ test('privacy controls disclose independent Cloudflare metrics and fit all langu
     }
   }
   expect(errors).toEqual([]);
+});
+
+test('redesigned hero theater, morphing header, bento showcase and RTL render cleanly',async({page})=>{
+  const consoleErrors=[];page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/zh-Hans/');
+  await expect(page.locator('#hero-demo-canvas')).toBeVisible();
+  await expect(page.locator('#hero-demo-dots button')).toHaveCount(3);
+  await page.waitForTimeout(2600);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-zh-hero-1440.png',fullPage:false});
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-zh-full-1440.png',fullPage:true});
+  await page.locator('#hero-demo-dots button').nth(1).click();
+  await expect(page.locator('#hero-demo-dots button').nth(1)).toHaveAttribute('aria-pressed','true');
+  const secondPrompt=await page.locator('#hero-demo-prompt').innerText();
+  await page.locator('#hero-demo-try').click();
+  await expect(page.locator('#prompt')).toHaveText(secondPrompt);
+  await page.evaluate(()=>window.scrollTo(0,1100));
+  await expect(page.locator('.site-header')).toHaveAttribute('data-scrolled','true');
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-zh-scrolled-1440.png',fullPage:false});
+  await page.locator('#ios-app').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-zh-bento-1440.png',fullPage:false});
+  await page.goto('/');
+  await page.waitForTimeout(2600);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-en-hero-1440.png',fullPage:false});
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForTimeout(200);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-en-dark-1440.png',fullPage:false});
+  await page.emulateMedia({colorScheme:'light'});
+  await page.goto('/ar/');
+  await page.waitForTimeout(2600);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-ar-hero-1440.png',fullPage:false});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/zh-Hans/');
+  await page.waitForTimeout(2600);
+  await page.screenshot({path:'/tmp/ghostdraw-redesign-zh-mobile-390.png',fullPage:false});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(errors).toEqual([]);expect(consoleErrors).toEqual([]);
 });

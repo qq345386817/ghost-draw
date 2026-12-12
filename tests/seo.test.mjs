@@ -54,7 +54,8 @@ test('native App facts remain localized, visible and separate from browser capab
       assert.equal(section.length,1);
       assert.equal(section.find('h2').text(),copy.heading);
       assert.equal(section.find('.app-features h3').length,3);
-      assert.equal($('a[data-store-link]').length,1);
+      assert.equal($('a[data-store-link]').length,page==='index'?3:1);
+      $('a[data-store-link]').each((_,link)=>assert.equal($(link).attr('href'), 'https://apps.apple.com/app/id6773654307'));
       for(const text of [copy.heading,copy.intro,copy.availability,...copy.features.flat()]){
         assert.ok(section.text().includes(text),`${language.code}/${page}: ${text}`);
         assert.ok(summary.includes(text),`${language.code} Markdown: ${text}`);
@@ -66,7 +67,10 @@ test('native App facts remain localized, visible and separate from browser capab
         assert.ok(summary.includes(question)&&summary.includes(answer));
       }
       if(page==='index'){
-        assert.ok($('main').children().first().is('#draw-panel'),'Keep the usable game first');
+        assert.ok($('main').children().first().is('.hero-band'),'Hero band leads the homepage');
+        assert.equal($('#play-studio #draw-panel').length,1,'Interactive workbench remains on the homepage');
+        assert.equal($('[style]').length,0,'CSP forbids inline style attributes');
+        $('.step-card h3').each((_,h)=>assert.doesNotMatch($(h).text(),/^\d+\./,'Step cards already display 01/02/03 badges'));
         const structured=$('script[type="application/ld+json"]').map((_,s)=>JSON.parse($(s).text())).get();
         const browser=structured.find(s=>s['@type']==='WebApplication'),app=browser.isRelatedTo;
         assert.equal(browser.operatingSystem,'Any');
@@ -107,7 +111,7 @@ test('all Git-published pages have matching local metadata and crawlable links',
       assert.equal(description,seo[language.code].homeDescription);
       assert.ok($('h1').text().includes(seo[language.code].homeTitle));
       assert.equal($(`a[href="${canonical}help"]`).length>0,true);
-      assert.equal($('a[data-store-link]').length,1);
+      assert.equal($('a[data-store-link]').length,3);
       const structured=$('script[type="application/ld+json"]').map((_,s)=>JSON.parse($(s).text())).get();
       const faq=structured.find(s=>s['@type']==='FAQPage');
       assert.equal(faq.mainEntity.length,$('section.faq details').length);
