@@ -1,0 +1,854 @@
+{
+  "en": {
+    "nav": {
+      "play": "Try it",
+      "howItWorks": "How it works",
+      "featured": "Replays",
+      "iosApp": "iOS App",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Blind drawing · Web & iOS",
+      "headlineMain": "Draw blind.",
+      "headlineAccent": "Let the ghost reveal it.",
+      "lead": "Your ink stays hidden while you draw. Summon the ghost to watch every stroke replay into a strange little masterpiece.",
+      "playCta": "Try it right here",
+      "demoBlind": "Hidden ink · Drawing blind",
+      "demoReveal": "Ghost is replaying your strokes",
+      "demoDone": "100% your strokes · Zero AI",
+      "demoSwitch": "Switch live demo",
+      "demoTryPrompt": "Try this prompt",
+      "trustWeb": "Free in browser · No account",
+      "trustOffline": "iPhone & iPad · Offline Party",
+      "trustLocales": "12 languages"
+    },
+    "studio": {
+      "eyebrow": "Try it now",
+      "titleMain": "This canvas hides",
+      "titleAccent": "every line.",
+      "lead": "Pick a brush, sketch without seeing your ink, then summon the ghost to watch what you actually drew."
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "titleMain": "Three beats.",
+      "titleAccent": "Zero guesswork.",
+      "lead": "No brushes to master, no AI redrawing your lines—just pure blind-drawing suspense."
+    },
+    "manifesto": {
+      "quoteMain": "Your strokes.",
+      "quoteAccent": "Zero AI.",
+      "sub": "Every reveal replays the exact lines your hand drew—awkward curves, lucky eyes, and all."
+    },
+    "appBand": {
+      "eyebrow": "iPhone & iPad app",
+      "badge": "Native iOS & iPadOS",
+      "playersBadge": "2–8 players · 1 device",
+      "turnBadge": "30s turns · Offline",
+      "twistsBadge": "6 drawing twists",
+      "twists": ["One stroke", "Mirror", "Upside down", "Shapes only", "Rainbow", "Off-hand"],
+      "voices": ["Friendly", "Roast", "Critic", "Detective"],
+      "videoBadge": "9s silent MP4",
+      "doodleBadge": "Doodle + Blind modes",
+      "iCloudBadge": "Optional private iCloud"
+    },
+    "showcase": {
+      "eyebrow": "Real stroke replays",
+      "titleMain": "Watch what",
+      "titleAccent": "people drew blind.",
+      "lead": "Tap any card to watch its stroke-by-stroke ghost replay, then try the exact same prompt yourself.",
+      "exploreAll": "Open all replays"
+    },
+    "faqBand": {
+      "eyebrow": "Questions & answers",
+      "title": "Everything you need to know"
+    },
+    "closing": {
+      "titleMain": "Ready for the",
+      "titleAccent": "big reveal?",
+      "lead": "Play free right in your browser, or bring Ghost Draw to game night on iPhone and iPad.",
+      "drawCta": "Draw in browser",
+      "backToTop": "Back to top"
+    }
+  },
+  "zh-Hans": {
+    "nav": {
+      "play": "在线试玩",
+      "howItWorks": "怎么玩",
+      "featured": "精选回放",
+      "iosApp": "iOS App",
+      "faq": "常见问题"
+    },
+    "hero": {
+      "eyebrow": "盲画挑战 · 网页版与 iOS",
+      "headlineMain": "蒙眼落笔，",
+      "headlineAccent": "让幽灵逐笔揭晓。",
+      "lead": "画的时候看不见笔迹，画完召唤小幽灵，把你亲手画出的每一笔重新演成意想不到的惊喜。",
+      "playCta": "立刻在网页试画",
+      "demoBlind": "隐藏笔迹 · 正在盲画",
+      "demoReveal": "幽灵正在逐笔回放",
+      "demoDone": "100% 你的笔画 · 不用 AI 代画",
+      "demoSwitch": "切换演示作品",
+      "demoTryPrompt": "挑战同题",
+      "trustWeb": "网页免费即玩 · 无需注册",
+      "trustOffline": "iPhone / iPad · 支持离线同机派对",
+      "trustLocales": "支持 12 种语言"
+    },
+    "studio": {
+      "eyebrow": "马上体验",
+      "titleMain": "这块画布会藏起",
+      "titleAccent": "你的每一笔。",
+      "lead": "选好画笔和颜色，凭感觉落笔，再点击“召唤幽灵”，看看自己到底画出了什么。"
+    },
+    "steps": {
+      "eyebrow": "玩法说明",
+      "titleMain": "简单三步，",
+      "titleAccent": "笑点自然发生。",
+      "lead": "不用会画画，也不用 AI 改图——越是凭记忆盲画，揭晓那一刻越有节目效果。"
+    },
+    "manifesto": {
+      "quoteMain": "每一笔都是你的，",
+      "quoteAccent": "不用 AI 代画。",
+      "sub": "揭晓时回放的是你手指真实走过的轨迹——歪掉的眼睛和离谱的比例，才是快乐来源。"
+    },
+    "appBand": {
+      "eyebrow": "iPhone 与 iPad 原生 App",
+      "badge": "原生 iOS / iPadOS",
+      "playersBadge": "2–8 人 · 同机轮流",
+      "turnBadge": "30 秒计时 · 离线畅玩",
+      "twistsBadge": "6 种整活规则",
+      "twists": ["一笔到底", "镜像揭晓", "倒着画", "仅用形状", "随机彩虹", "非惯用手"],
+      "voices": ["温柔", "吐槽", "毒舌", "侦探"],
+      "videoBadge": "9 秒无声 MP4",
+      "doodleBadge": "随手画 + 盲画双模式",
+      "iCloudBadge": "可选私有 iCloud 同步"
+    },
+    "showcase": {
+      "eyebrow": "真实笔画回放",
+      "titleMain": "看看大家盲画出了",
+      "titleAccent": "什么奇奇怪怪。",
+      "lead": "点击任意作品即可观看幽灵逐笔回放，还可以一键挑战同一个题目。",
+      "exploreAll": "查看全部精选"
+    },
+    "faqBand": {
+      "eyebrow": "常见问题",
+      "title": "你可能想了解的事"
+    },
+    "closing": {
+      "titleMain": "准备好迎接",
+      "titleAccent": "揭晓时刻了吗？",
+      "lead": "现在就能在浏览器免费开画，或者下载 iPhone 与 iPad App 带去朋友聚会。",
+      "drawCta": "回到画布开画",
+      "backToTop": "回到顶部"
+    }
+  },
+  "zh-Hant": {
+    "nav": {
+      "play": "線上試玩",
+      "howItWorks": "玩法",
+      "featured": "精選重播",
+      "iosApp": "iOS App",
+      "faq": "常見問題"
+    },
+    "hero": {
+      "eyebrow": "盲畫挑戰 · 網頁版與 iOS",
+      "headlineMain": "蒙眼落筆，",
+      "headlineAccent": "讓幽靈逐筆揭曉。",
+      "lead": "畫的時候看不見筆跡，完成後召喚幽靈，把你親手畫出的每一筆重新演成意想不到的驚喜。",
+      "playCta": "立刻在網頁試畫",
+      "demoBlind": "隱藏筆跡 · 正在盲畫",
+      "demoReveal": "幽靈正在逐筆重播",
+      "demoDone": "100% 你的筆畫 · 不用 AI 代畫",
+      "demoSwitch": "切換示範作品",
+      "demoTryPrompt": "挑戰同題",
+      "trustWeb": "網頁免費即玩 · 無需註冊",
+      "trustOffline": "iPhone / iPad · 離線同機派對",
+      "trustLocales": "支援 12 種語言"
+    },
+    "studio": {
+      "eyebrow": "馬上體驗",
+      "titleMain": "這塊畫布會藏起",
+      "titleAccent": "你的每一筆。",
+      "lead": "選好筆刷與顏色，憑感覺落筆，再點擊「召喚幽靈」，看看自己究竟畫出了什麼。"
+    },
+    "steps": {
+      "eyebrow": "玩法說明",
+      "titleMain": "簡單三步，",
+      "titleAccent": "笑點自然發生。",
+      "lead": "不用會畫畫，也不用 AI 改圖——越是憑記憶盲畫，揭曉瞬間越有驚喜。"
+    },
+    "manifesto": {
+      "quoteMain": "每一筆都是你的，",
+      "quoteAccent": "不用 AI 代畫。",
+      "sub": "揭曉時重播的是你親手畫出的軌跡——歪掉的眼睛與神奇的比例，正是樂趣所在。"
+    },
+    "appBand": {
+      "eyebrow": "iPhone 與 iPad 原生 App",
+      "badge": "原生 iOS / iPadOS",
+      "playersBadge": "2–8 人 · 同機輪流",
+      "turnBadge": "30 秒計時 · 離線暢玩",
+      "twistsBadge": "6 種趣味規則",
+      "twists": ["一筆到底", "鏡像揭曉", "倒著畫", "僅用形狀", "隨機彩虹", "非慣用手"],
+      "voices": ["溫柔", "吐槽", "評論家", "偵探"],
+      "videoBadge": "9 秒無聲 MP4",
+      "doodleBadge": "隨手畫 + 盲畫雙模式",
+      "iCloudBadge": "選用私人 iCloud 同步"
+    },
+    "showcase": {
+      "eyebrow": "真實筆畫重播",
+      "titleMain": "看看大家盲畫出了",
+      "titleAccent": "什麼驚喜作品。",
+      "lead": "點選任意卡片觀看幽靈逐筆重播，也能立刻挑戰相同題目。",
+      "exploreAll": "查看全部精選"
+    },
+    "faqBand": {
+      "eyebrow": "常見問題",
+      "title": "你想了解的細節"
+    },
+    "closing": {
+      "titleMain": "準備好迎接",
+      "titleAccent": "揭曉時刻了嗎？",
+      "lead": "現在就能在瀏覽器免費試畫，或下載 iPhone 與 iPad App 帶去派對同樂。",
+      "drawCta": "回到畫布開畫",
+      "backToTop": "回到頂部"
+    }
+  },
+  "ja": {
+    "nav": {
+      "play": "試してみる",
+      "howItWorks": "遊び方",
+      "featured": "リプレイ",
+      "iosApp": "iOSアプリ",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "ブラインド描画 · Web & iOS",
+      "headlineMain": "見ないで描く。",
+      "headlineAccent": "ゴーストが明かす。",
+      "lead": "描いている間は線が見えません。ゴーストを呼ぶと、自分の筆跡が一筆ずつ蘇り、予想外の傑作が生まれます。",
+      "playCta": "今すぐブラウザで描く",
+      "demoBlind": "見えない線 · 描画中",
+      "demoReveal": "ゴーストが筆跡を再生中",
+      "demoDone": "100% 自分の線 · AI 生成なし",
+      "demoSwitch": "デモ作品を切り替え",
+      "demoTryPrompt": "このお題に挑戦",
+      "trustWeb": "ブラウザで無料 · 登録不要",
+      "trustOffline": "iPhone / iPad · オフラインパーティー",
+      "trustLocales": "12言語対応"
+    },
+    "studio": {
+      "eyebrow": "今すぐ体験",
+      "titleMain": "描いた線はすべて",
+      "titleAccent": "隠されています。",
+      "lead": "ブラシと色を選び、感覚だけを頼りに描いてみましょう。「ゴーストを呼ぶ」を押すと正体が現れます。"
+    },
+    "steps": {
+      "eyebrow": "遊び方",
+      "titleMain": "たった3ステップ。",
+      "titleAccent": "笑いが止まらない。",
+      "lead": "画力は不要、AI の描き直しもなし。自分の記憶を信じて描くほど、公開の瞬間が面白くなります。"
+    },
+    "manifesto": {
+      "quoteMain": "ぜんぶ自分の線。",
+      "quoteAccent": "AI は使いません。",
+      "sub": "再生されるのはあなたの手が実際に描いた軌跡だけ。ズレた目も不思議な形も、そのまま作品になります。"
+    },
+    "appBand": {
+      "eyebrow": "iPhone・iPad アプリ",
+      "badge": "ネイティブ iOS / iPadOS",
+      "playersBadge": "2〜8人 · 1台で遊ぶ",
+      "turnBadge": "30秒交代 · オフライン",
+      "twistsBadge": "6種類の追加ルール",
+      "twists": ["一筆書き", "鏡映し", "逆さま", "図形のみ", "レインボー", "利き手以外"],
+      "voices": ["やさしい", "ツッコミ", "評論家", "探偵"],
+      "videoBadge": "9秒の無音 MP4",
+      "doodleBadge": "らくがき + ブラインド",
+      "iCloudBadge": "任意の iCloud 同期"
+    },
+    "showcase": {
+      "eyebrow": "実際のリプレイ",
+      "titleMain": "みんなが見ないで描いた",
+      "titleAccent": "不思議な作品。",
+      "lead": "カードをタップすると一筆ずつのリプレイを再生できます。同じお題にすぐ挑戦もできます。",
+      "exploreAll": "すべてのリプレイを見る"
+    },
+    "faqBand": {
+      "eyebrow": "よくある質問",
+      "title": "気になるポイント"
+    },
+    "closing": {
+      "titleMain": "予想外の公開を",
+      "titleAccent": "体験しよう。",
+      "lead": "ブラウザで今すぐ無料で遊べます。iPhone・iPad アプリならパーティーや動画書き出しも。",
+      "drawCta": "ブラウザで描く",
+      "backToTop": "トップへ戻る"
+    }
+  },
+  "ko": {
+    "nav": {
+      "play": "바로 해보기",
+      "howItWorks": "플레이 방법",
+      "featured": "리플레이",
+      "iosApp": "iOS 앱",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "블라인드 드로잉 · 웹 & iOS",
+      "headlineMain": "보지 않고 그리고,",
+      "headlineAccent": "유령이 공개합니다.",
+      "lead": "그리는 동안 선은 숨겨집니다. 유령을 부르면 내가 그린 모든 획이 순서대로 살아나 뜻밖의 그림이 완성돼요.",
+      "playCta": "브라우저에서 바로 그리기",
+      "demoBlind": "숨겨진 잉크 · 블라인드 드로잉",
+      "demoReveal": "유령이 획을 재생하는 중",
+      "demoDone": "100% 내 손으로 · AI 생성 없음",
+      "demoSwitch": "데모 작품 전환",
+      "demoTryPrompt": "이 주제로 도전",
+      "trustWeb": "브라우저 무료 · 가입 없음",
+      "trustOffline": "iPhone / iPad · 오프라인 파티",
+      "trustLocales": "12개 언어 지원"
+    },
+    "studio": {
+      "eyebrow": "직접 체험",
+      "titleMain": "이 캔버스는 모든 선을",
+      "titleAccent": "숨겨 둡니다.",
+      "lead": "브러시와 색을 고르고 감으로 그려 보세요. ‘유령 부르기’를 누르면 진짜 결과가 드러납니다."
+    },
+    "steps": {
+      "eyebrow": "플레이 방법",
+      "titleMain": "세 단계면 충분해요.",
+      "titleAccent": "웃음은 보너스.",
+      "lead": "그림 실력도, AI 보정도 필요 없습니다. 보이지 않는 상태에서 그릴수록 공개 순간이 더 유쾌해집니다."
+    },
+    "manifesto": {
+      "quoteMain": "오직 내가 그린 선.",
+      "quoteAccent": "AI는 없습니다.",
+      "sub": "공개 리플레이는 내 손이 움직인 궤적 그대로를 보여 줍니다. 어긋난 눈과 엉뚱한 비율이 매력이죠."
+    },
+    "appBand": {
+      "eyebrow": "iPhone & iPad 앱",
+      "badge": "네이티브 iOS / iPadOS",
+      "playersBadge": "2–8명 · 한 기기로",
+      "turnBadge": "30초 턴 · 오프라인",
+      "twistsBadge": "6가지 그리기 규칙",
+      "twists": ["한 획으로", "거울 모드", "거꾸로", "도형만", "레인보우", "반대 손"],
+      "voices": ["다정", "돌직구", "비평가", "탐정"],
+      "videoBadge": "9초 무음 MP4",
+      "doodleBadge": "자유 낙서 + 블라인드",
+      "iCloudBadge": "선택적 비공개 iCloud"
+    },
+    "showcase": {
+      "eyebrow": "실제 획 리플레이",
+      "titleMain": "보지 않고 그린",
+      "titleAccent": "기발한 결과들.",
+      "lead": "카드를 눌러 한 획씩 재생되는 리플레이를 감상하고, 같은 주제에 바로 도전해 보세요.",
+      "exploreAll": "추천 작품 모두 보기"
+    },
+    "faqBand": {
+      "eyebrow": "자주 묻는 질문",
+      "title": "궁금한 점을 정리했어요"
+    },
+    "closing": {
+      "titleMain": "깜짝 공개를",
+      "titleAccent": "만나 볼 준비됐나요?",
+      "lead": "브라우저에서 무료로 바로 그리거나, iPhone·iPad 앱으로 친구들과 파티를 열어 보세요.",
+      "drawCta": "브라우저에서 그리기",
+      "backToTop": "맨 위로"
+    }
+  },
+  "de": {
+    "nav": {
+      "play": "Ausprobieren",
+      "howItWorks": "So geht’s",
+      "featured": "Replays",
+      "iosApp": "iOS-App",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Blindzeichnen · Web & iOS",
+      "headlineMain": "Blind zeichnen.",
+      "headlineAccent": "Der Geist enthüllt es.",
+      "lead": "Beim Zeichnen bleiben deine Linien unsichtbar. Ruf den Geist, damit jeder echte Strich Schritt für Schritt erscheint.",
+      "playCta": "Direkt im Browser testen",
+      "demoBlind": "Unsichtbare Tinte · Blindzeichnen",
+      "demoReveal": "Der Geist spielt deine Striche ab",
+      "demoDone": "100 % deine Striche · Keine KI",
+      "demoSwitch": "Live-Demo wechseln",
+      "demoTryPrompt": "Dieses Motiv testen",
+      "trustWeb": "Gratis im Browser · Ohne Konto",
+      "trustOffline": "iPhone & iPad · Offline-Party",
+      "trustLocales": "12 Sprachen"
+    },
+    "studio": {
+      "eyebrow": "Jetzt testen",
+      "titleMain": "Diese Leinwand verbirgt",
+      "titleAccent": "jede Linie.",
+      "lead": "Wähle Pinsel und Farbe, zeichne nach Gefühl und ruf den Geist, um dein echtes Ergebnis zu sehen."
+    },
+    "steps": {
+      "eyebrow": "So funktioniert’s",
+      "titleMain": "Drei Schritte.",
+      "titleAccent": "Garantierte Überraschung.",
+      "lead": "Kein Zeichenkurs, keine KI-Korrektur – nur reine Blindzeichen-Spannung."
+    },
+    "manifesto": {
+      "quoteMain": "Deine Striche.",
+      "quoteAccent": "Null KI.",
+      "sub": "Jede Enthüllung zeigt exakt die Linien deiner Hand – schiefe Augen, krumme Kurven und alles dazwischen."
+    },
+    "appBand": {
+      "eyebrow": "iPhone- & iPad-App",
+      "badge": "Natives iOS & iPadOS",
+      "playersBadge": "2–8 Personen · 1 Gerät",
+      "turnBadge": "30 s Züge · Offline",
+      "twistsBadge": "6 Zeichenregeln",
+      "twists": ["Ein Strich", "Spiegel", "Auf dem Kopf", "Nur Formen", "Regenbogen", "Andere Hand"],
+      "voices": ["Freundlich", "Bissig", "Kritiker", "Detektiv"],
+      "videoBadge": "9 s stummes MP4",
+      "doodleBadge": "Kritzeln + Blindzeichnen",
+      "iCloudBadge": "Privates iCloud optional"
+    },
+    "showcase": {
+      "eyebrow": "Echte Strich-Replays",
+      "titleMain": "Was beim Blindzeichnen",
+      "titleAccent": "wirklich entsteht.",
+      "lead": "Tippe auf eine Karte für das Strich-für-Strich-Replay und probiere sofort dasselbe Motiv.",
+      "exploreAll": "Alle Replays öffnen"
+    },
+    "faqBand": {
+      "eyebrow": "Fragen & Antworten",
+      "title": "Alles auf einen Blick"
+    },
+    "closing": {
+      "titleMain": "Bereit für die",
+      "titleAccent": "Enthüllung?",
+      "lead": "Spiele kostenlos direkt im Browser oder hol dir die iPhone- und iPad-App für den nächsten Spieleabend.",
+      "drawCta": "Im Browser zeichnen",
+      "backToTop": "Nach oben"
+    }
+  },
+  "fr": {
+    "nav": {
+      "play": "Essayer",
+      "howItWorks": "Comment ça marche",
+      "featured": "Relectures",
+      "iosApp": "App iOS",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Dessin à l’aveugle · Web & iOS",
+      "headlineMain": "Dessinez à l’aveugle.",
+      "headlineAccent": "Le fantôme révèle tout.",
+      "lead": "Votre encre reste invisible pendant le tracé. Appelez le fantôme pour voir chacun de vos traits rejoué en direct.",
+      "playCta": "Essayer ici maintenant",
+      "demoBlind": "Encre cachée · Dessin à l’aveugle",
+      "demoReveal": "Le fantôme rejoue vos traits",
+      "demoDone": "100 % vos traits · Zéro IA",
+      "demoSwitch": "Changer la démo",
+      "demoTryPrompt": "Tenter ce sujet",
+      "trustWeb": "Gratuit en ligne · Sans compte",
+      "trustOffline": "iPhone & iPad · Party hors ligne",
+      "trustLocales": "12 langues"
+    },
+    "studio": {
+      "eyebrow": "À vous de jouer",
+      "titleMain": "Ce canevas cache",
+      "titleAccent": "chaque trait.",
+      "lead": "Choisissez un pinceau, tracez à l’instinct puis invoquez le fantôme pour découvrir le vrai résultat."
+    },
+    "steps": {
+      "eyebrow": "Comment ça marche",
+      "titleMain": "Trois temps.",
+      "titleAccent": "Zéro triche.",
+      "lead": "Pas besoin de savoir dessiner, aucune retouche IA : juste le suspense pur du dessin à l’aveugle."
+    },
+    "manifesto": {
+      "quoteMain": "Vos traits.",
+      "quoteAccent": "Zéro IA.",
+      "sub": "Chaque révélation rejoue exactement ce que votre main a tracé : yeux décalés, courbes improbables et fous rires."
+    },
+    "appBand": {
+      "eyebrow": "App iPhone et iPad",
+      "badge": "Natif iOS & iPadOS",
+      "playersBadge": "2 à 8 joueurs · 1 appareil",
+      "turnBadge": "Tours 30 s · Hors ligne",
+      "twistsBadge": "6 règles bonus",
+      "twists": ["Un trait", "Miroir", "À l’envers", "Formes", "Arc-en-ciel", "Autre main"],
+      "voices": ["Sympa", "Taquin", "Critique", "Détective"],
+      "videoBadge": "MP4 muet 9 s",
+      "doodleBadge": "Gribouiller + Aveugle",
+      "iCloudBadge": "iCloud privé en option"
+    },
+    "showcase": {
+      "eyebrow": "Vraies relectures",
+      "titleMain": "Voyez ce qu’on dessine",
+      "titleAccent": "sans rien voir.",
+      "lead": "Touchez une carte pour regarder la relecture trait par trait, puis relevez exactement le même défi.",
+      "exploreAll": "Voir toutes les relectures"
+    },
+    "faqBand": {
+      "eyebrow": "Questions fréquentes",
+      "title": "L’essentiel à savoir"
+    },
+    "closing": {
+      "titleMain": "Prêt pour la",
+      "titleAccent": "révélation ?",
+      "lead": "Jouez gratuitement dans votre navigateur ou téléchargez l’app iPhone et iPad pour vos soirées.",
+      "drawCta": "Dessiner ici",
+      "backToTop": "Haut de page"
+    }
+  },
+  "es": {
+    "nav": {
+      "play": "Probar",
+      "howItWorks": "Cómo funciona",
+      "featured": "Repeticiones",
+      "iosApp": "App iOS",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Dibujo a ciegas · Web e iOS",
+      "headlineMain": "Dibuja a ciegas.",
+      "headlineAccent": "El fantasma lo revela.",
+      "lead": "Tu tinta permanece oculta mientras dibujas. Invoca al fantasma para ver cada trazo reproducirse en una obra inesperada.",
+      "playCta": "Probar aquí ahora",
+      "demoBlind": "Tinta oculta · Dibujando a ciegas",
+      "demoReveal": "El fantasma reproduce tus trazos",
+      "demoDone": "100 % tus trazos · Cero IA",
+      "demoSwitch": "Cambiar demo en vivo",
+      "demoTryPrompt": "Probar este tema",
+      "trustWeb": "Gratis en el navegador · Sin cuenta",
+      "trustOffline": "iPhone y iPad · Party sin conexión",
+      "trustLocales": "12 idiomas"
+    },
+    "studio": {
+      "eyebrow": "Pruébalo ahora",
+      "titleMain": "Este lienzo oculta",
+      "titleAccent": "cada línea.",
+      "lead": "Elige pincel y color, dibuja a ojo e invoca al fantasma para descubrir qué acabas de crear."
+    },
+    "steps": {
+      "eyebrow": "Cómo funciona",
+      "titleMain": "Tres pasos.",
+      "titleAccent": "Risas aseguradas.",
+      "lead": "Sin técnicas ni retoques con IA: solo la emoción de revelar tus propios trazos invisibles."
+    },
+    "manifesto": {
+      "quoteMain": "Tus trazos.",
+      "quoteAccent": "Cero IA.",
+      "sub": "Cada revelación reproduce exactamente lo que trazó tu mano, con ojos torcidos y curvas imposibles."
+    },
+    "appBand": {
+      "eyebrow": "App para iPhone y iPad",
+      "badge": "Nativo iOS y iPadOS",
+      "playersBadge": "2–8 jugadores · 1 dispositivo",
+      "turnBadge": "Turnos 30 s · Sin conexión",
+      "twistsBadge": "6 reglas extra",
+      "twists": ["Un trazo", "Espejo", "Al revés", "Solo formas", "Arcoíris", "Otra mano"],
+      "voices": ["Amable", "Burla", "Crítico", "Detective"],
+      "videoBadge": "MP4 mudo 9 s",
+      "doodleBadge": "Garabatear + A ciegas",
+      "iCloudBadge": "iCloud privado opcional"
+    },
+    "showcase": {
+      "eyebrow": "Repeticiones reales",
+      "titleMain": "Mira lo que sale",
+      "titleAccent": "dibujando a ciegas.",
+      "lead": "Toca cualquier tarjeta para ver la repetición trazo a trazo e intenta el mismo tema.",
+      "exploreAll": "Ver todas las repeticiones"
+    },
+    "faqBand": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Todo lo que necesitas saber"
+    },
+    "closing": {
+      "titleMain": "¿Listo para la",
+      "titleAccent": "gran revelación?",
+      "lead": "Juega gratis en tu navegador o descarga la app de iPhone y iPad para tu próxima reunión.",
+      "drawCta": "Dibujar en el navegador",
+      "backToTop": "Volver arriba"
+    }
+  },
+  "pt-BR": {
+    "nav": {
+      "play": "Testar",
+      "howItWorks": "Como funciona",
+      "featured": "Replays",
+      "iosApp": "App iOS",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Desenho às cegas · Web e iOS",
+      "headlineMain": "Desenhe às cegas.",
+      "headlineAccent": "O fantasma revela.",
+      "lead": "Sua tinta fica invisível enquanto você desenha. Invoque o fantasma para assistir cada traço ganhar vida.",
+      "playCta": "Testar aqui agora",
+      "demoBlind": "Tinta oculta · Desenhando às cegas",
+      "demoReveal": "O fantasma está refazendo seus traços",
+      "demoDone": "100% seus traços · Zero IA",
+      "demoSwitch": "Trocar demonstração",
+      "demoTryPrompt": "Tentar este tema",
+      "trustWeb": "Grátis no navegador · Sem conta",
+      "trustOffline": "iPhone e iPad · Festa offline",
+      "trustLocales": "12 idiomas"
+    },
+    "studio": {
+      "eyebrow": "Experimente agora",
+      "titleMain": "Esta tela esconde",
+      "titleAccent": "cada linha.",
+      "lead": "Escolha pincel e cor, rabisque sem olhar e invoque o fantasma para descobrir o resultado real."
+    },
+    "steps": {
+      "eyebrow": "Como funciona",
+      "titleMain": "Três passos.",
+      "titleAccent": "Surpresa garantida.",
+      "lead": "Sem aulas de desenho nem imagem gerada por IA — apenas o suspense divertido dos seus traços."
+    },
+    "manifesto": {
+      "quoteMain": "Seus traços.",
+      "quoteAccent": "Zero IA.",
+      "sub": "Cada revelação reproduz exatamente o caminho da sua mão, com olhos tortos e curvas inesperadas."
+    },
+    "appBand": {
+      "eyebrow": "App para iPhone e iPad",
+      "badge": "Nativo iOS e iPadOS",
+      "playersBadge": "2–8 pessoas · 1 aparelho",
+      "turnBadge": "Turnos 30 s · Offline",
+      "twistsBadge": "6 regras divertidas",
+      "twists": ["Um traço", "Espelho", "De cabeça p/ baixo", "Só formas", "Arco-íris", "Outra mão"],
+      "voices": ["Gentil", "Zoeira", "Crítico", "Detetive"],
+      "videoBadge": "MP4 mudo 9 s",
+      "doodleBadge": "Rabiscar + Às cegas",
+      "iCloudBadge": "iCloud privado opcional"
+    },
+    "showcase": {
+      "eyebrow": "Replays reais",
+      "titleMain": "Veja o que surge",
+      "titleAccent": "desenhando às cegas.",
+      "lead": "Toque em qualquer card para ver o replay traço por traço e desafie o mesmo tema.",
+      "exploreAll": "Ver todos os replays"
+    },
+    "faqBand": {
+      "eyebrow": "Perguntas frequentes",
+      "title": "Tudo o que você precisa saber"
+    },
+    "closing": {
+      "titleMain": "Pronto para a",
+      "titleAccent": "grande revelação?",
+      "lead": "Jogue de graça no navegador ou baixe o app de iPhone e iPad para jogar com amigos.",
+      "drawCta": "Desenhar no navegador",
+      "backToTop": "Voltar ao topo"
+    }
+  },
+  "ru": {
+    "nav": {
+      "play": "Попробовать",
+      "howItWorks": "Как играть",
+      "featured": "Повторы",
+      "iosApp": "iOS-приложение",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "Рисование вслепую · Веб и iOS",
+      "headlineMain": "Рисуйте вслепую.",
+      "headlineAccent": "Призрак всё покажет.",
+      "lead": "Линии остаются невидимыми, пока вы рисуете. Позовите призрака и посмотрите, во что сложились ваши штрихи.",
+      "playCta": "Попробовать прямо здесь",
+      "demoBlind": "Скрытые чернила · Рисование вслепую",
+      "demoReveal": "Призрак воспроизводит ваши штрихи",
+      "demoDone": "100% ваши штрихи · Без ИИ",
+      "demoSwitch": "Сменить демо",
+      "demoTryPrompt": "Попробовать эту тему",
+      "trustWeb": "Бесплатно в браузере · Без аккаунта",
+      "trustOffline": "iPhone и iPad · Офлайн-вечеринка",
+      "trustLocales": "12 языков"
+    },
+    "studio": {
+      "eyebrow": "Попробуйте сейчас",
+      "titleMain": "Этот холст скрывает",
+      "titleAccent": "каждую линию.",
+      "lead": "Выберите кисть и цвет, нарисуйте по памяти и нажмите «Позвать призрака», чтобы увидеть итог."
+    },
+    "steps": {
+      "eyebrow": "Как это работает",
+      "titleMain": "Три шага.",
+      "titleAccent": "Море неожиданностей.",
+      "lead": "Не нужно уметь рисовать и нет подмены ИИ — вся магия в ваших собственных скрытых линиях."
+    },
+    "manifesto": {
+      "quoteMain": "Ваши штрихи.",
+      "quoteAccent": "Никакого ИИ.",
+      "sub": "Повтор точно воспроизводит движение вашей руки — со смещёнными глазами и самыми смешными изгибами."
+    },
+    "appBand": {
+      "eyebrow": "Приложение для iPhone и iPad",
+      "badge": "Нативный iOS и iPadOS",
+      "playersBadge": "2–8 игроков · 1 экран",
+      "turnBadge": "Ходы 30 с · Офлайн",
+      "twistsBadge": "6 особых правил",
+      "twists": ["Один штрих", "Зеркало", "Вверх ногами", "Только фигуры", "Радуга", "Другая рука"],
+      "voices": ["Добрый", "Сарказм", "Критик", "Детектив"],
+      "videoBadge": "MP4 9 с без звука",
+      "doodleBadge": "Рисовать + Вслепую",
+      "iCloudBadge": "Частный iCloud по желанию"
+    },
+    "showcase": {
+      "eyebrow": "Реальные повторы",
+      "titleMain": "Посмотрите, что вышло",
+      "titleAccent": "при рисовании вслепую.",
+      "lead": "Нажмите на любую карточку, чтобы увидеть повтор по штрихам и попробовать ту же тему.",
+      "exploreAll": "Все избранные повторы"
+    },
+    "faqBand": {
+      "eyebrow": "Вопросы и ответы",
+      "title": "Главное о Ghost Draw"
+    },
+    "closing": {
+      "titleMain": "Готовы к",
+      "titleAccent": "неожиданному раскрытию?",
+      "lead": "Рисуйте бесплатно в браузере или скачайте приложение для iPhone и iPad для игры в компании.",
+      "drawCta": "Рисовать в браузере",
+      "backToTop": "Наверх"
+    }
+  },
+  "hi": {
+    "nav": {
+      "play": "आज़माएँ",
+      "howItWorks": "कैसे खेलें",
+      "featured": "रीप्ले",
+      "iosApp": "iOS ऐप",
+      "faq": "सवाल"
+    },
+    "hero": {
+      "eyebrow": "बिना देखे चित्रकारी · वेब और iOS",
+      "headlineMain": "बिना देखे बनाएँ,",
+      "headlineAccent": "भूत सबको चौंकाएगा।",
+      "lead": "बनाते समय आपकी स्याही छिपी रहती है। भूत को बुलाएँ और अपनी ही हर रेखा को फिर से बनते हुए देखें।",
+      "playCta": "यहीं ब्राउज़र में आज़माएँ",
+      "demoBlind": "छिपी स्याही · बिना देखे चित्रकारी",
+      "demoReveal": "भूत आपकी रेखाएँ दोहरा रहा है",
+      "demoDone": "100% आपकी रेखाएँ · कोई AI नहीं",
+      "demoSwitch": "लाइव डेमो बदलें",
+      "demoTryPrompt": "यह विषय आज़माएँ",
+      "trustWeb": "ब्राउज़र में मुफ़्त · बिना खाते के",
+      "trustOffline": "iPhone और iPad · ऑफ़लाइन पार्टी",
+      "trustLocales": "12 भाषाएँ"
+    },
+    "studio": {
+      "eyebrow": "अभी आज़माएँ",
+      "titleMain": "यह कैनवास हर रेखा",
+      "titleAccent": "छिपाकर रखता है।",
+      "lead": "ब्रश और रंग चुनें, अंदाज़े से बनाएँ, फिर भूत को बुलाकर देखें कि असल में क्या बना।"
+    },
+    "steps": {
+      "eyebrow": "कैसे काम करता है",
+      "titleMain": "तीन आसान कदम,",
+      "titleAccent": "असली मज़ा हर बार।",
+      "lead": "न कला का अभ्यास चाहिए, न AI का बदलाव—बस आपकी अनदेखी रेखाओं का मज़ेदार खुलासा।"
+    },
+    "manifesto": {
+      "quoteMain": "आपकी ही रेखाएँ।",
+      "quoteAccent": "कोई AI नहीं।",
+      "sub": "हर खुलासा वही रेखाएँ दोहराता है जो आपके हाथ ने बनाईं—टेढ़ी आँखें, अजीब आकार और ढेर सारी हँसी।"
+    },
+    "appBand": {
+      "eyebrow": "iPhone और iPad ऐप",
+      "badge": "नेटिव iOS और iPadOS",
+      "playersBadge": "2–8 खिलाड़ी · 1 डिवाइस",
+      "turnBadge": "30 सेकंड बारी · ऑफ़लाइन",
+      "twistsBadge": "6 मज़ेदार नियम",
+      "twists": ["एक रेखा", "आईना", "उल्टा", "सिर्फ़ आकार", "इंद्रधनुष", "दूसरा हाथ"],
+      "voices": ["मित्रवत", "चुटकी", "समीक्षक", "जासूस"],
+      "videoBadge": "9 सेकंड मूक MP4",
+      "doodleBadge": "मनचाहा + बिना देखे",
+      "iCloudBadge": "वैकल्पिक निजी iCloud"
+    },
+    "showcase": {
+      "eyebrow": "असली रेखा रीप्ले",
+      "titleMain": "देखिए बिना देखे",
+      "titleAccent": "क्या-क्या बना।",
+      "lead": "किसी भी कार्ड पर टैप करके एक-एक रेखा का रीप्ले देखें और उसी विषय पर खुद आज़माएँ।",
+      "exploreAll": "सभी रीप्ले देखें"
+    },
+    "faqBand": {
+      "eyebrow": "सवाल और जवाब",
+      "title": "सब कुछ जो जानना ज़रूरी है"
+    },
+    "closing": {
+      "titleMain": "मज़ेदार खुलासे के लिए",
+      "titleAccent": "तैयार हैं?",
+      "lead": "अभी ब्राउज़र में मुफ़्त खेलें या दोस्तों के साथ पार्टी के लिए iPhone और iPad ऐप डाउनलोड करें।",
+      "drawCta": "ब्राउज़र में बनाएँ",
+      "backToTop": "ऊपर जाएँ"
+    }
+  },
+  "ar": {
+    "nav": {
+      "play": "جرّب الآن",
+      "howItWorks": "كيف تعمل",
+      "featured": "الإعادات",
+      "iosApp": "تطبيق iOS",
+      "faq": "الأسئلة"
+    },
+    "hero": {
+      "eyebrow": "رسم خفي · الويب وiOS",
+      "headlineMain": "ارسم دون رؤية،",
+      "headlineAccent": "ودع الشبح يكشف المفاجأة.",
+      "lead": "يبقى حبرك مخفيًا أثناء الرسم. استدع الشبح ليعيد تشغيل كل خط رسمته في لوحة غير متوقعة.",
+      "playCta": "جرّب الرسم هنا الآن",
+      "demoBlind": "حبر مخفي · رسم دون رؤية",
+      "demoReveal": "الشبح يعيد خطوطك",
+      "demoDone": "خطوطك 100% · دون ذكاء اصطناعي",
+      "demoSwitch": "تبديل العرض الحي",
+      "demoTryPrompt": "جرّب هذا الموضوع",
+      "trustWeb": "مجاني في المتصفح · بلا حساب",
+      "trustOffline": "iPhone وiPad · حفلة بلا اتصال",
+      "trustLocales": "12 لغة"
+    },
+    "studio": {
+      "eyebrow": "جرّب بنفسك",
+      "titleMain": "هذه اللوحة تخفي",
+      "titleAccent": "كل خط ترسمه.",
+      "lead": "اختر الفرشاة واللون، وارسم بإحساسك، ثم استدع الشبح لترى ما رسمته فعلًا."
+    },
+    "steps": {
+      "eyebrow": "كيف تعمل اللعبة",
+      "titleMain": "ثلاث خطوات.",
+      "titleAccent": "مفاجأة مضمونة.",
+      "lead": "بلا مهارة رسم مطلوبة وبلا تعديل بالذكاء الاصطناعي—فقط متعة الكشف عن خطوطك الخفية."
+    },
+    "manifesto": {
+      "quoteMain": "خطوطك وحدك.",
+      "quoteAccent": "بلا ذكاء اصطناعي.",
+      "sub": "كل كشف يعيد تشغيل المسار الحقيقي ليدك—بكل انحناءاته الطريفة وتفاصيله العفوية."
+    },
+    "appBand": {
+      "eyebrow": "تطبيق iPhone وiPad",
+      "badge": "أصلي لـ iOS وiPadOS",
+      "playersBadge": "حتى 8 لاعبين · جهاز واحد",
+      "turnBadge": "أدوار 30 ثانية · بلا اتصال",
+      "twistsBadge": "6 حيل للرسم",
+      "twists": ["خط واحد", "مرآة", "مقلوب", "أشكال فقط", "قوس قزح", "اليد الأخرى"],
+      "voices": ["ودود", "ساخر", "ناقد", "محقق"],
+      "videoBadge": "MP4 صامت 9 ثوانٍ",
+      "doodleBadge": "رسم حر + رسم خفي",
+      "iCloudBadge": "مزامنة iCloud خاصة واختيارية"
+    },
+    "showcase": {
+      "eyebrow": "إعادات حقيقية",
+      "titleMain": "شاهد ما يخرج",
+      "titleAccent": "عند الرسم دون رؤية.",
+      "lead": "اضغط على أي بطاقة لمشاهدة إعادة الخطوط خطوة بخطوة، ثم تحدّ الموضوع نفسه.",
+      "exploreAll": "عرض جميع المختارات"
+    },
+    "faqBand": {
+      "eyebrow": "الأسئلة الشائعة",
+      "title": "كل ما تحتاج إلى معرفته"
+    },
+    "closing": {
+      "titleMain": "مستعد للحظة",
+      "titleAccent": "الكشف المفاجئ؟",
+      "lead": "العب مجانًا في المتصفح الآن، أو احصل على تطبيق iPhone وiPad لحفلات الأصدقاء.",
+      "drawCta": "ارسم في المتصفح",
+      "backToTop": "العودة للأعلى"
+    }
+  }
+}

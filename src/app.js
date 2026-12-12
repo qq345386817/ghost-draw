@@ -1,9 +1,10 @@
 import {BlindDrawing,COLORS,SOURCE_SIZE,renderArtwork,dailyChallenge,replayDuration,compatibleStrokes,STUDIO_BRUSHES} from './drawing.js';
 import {drawingStorage as storage} from './storage.js';
 import {WebAnalytics} from './analytics.js';
-import {Sharing,downloadData} from './sharing.js';
+import {Sharing} from './sharing.js';
 import {Library,loadPayload} from './library.js';
 import {button,node,openDialog,toast,installIcons} from './ui.js';
+import {initChromeEffects,initHeroAndShowcase,drawGhostCursor} from './landing.js';
 import studioCopy from '../content/studio-copy.json';
 
 const {config,copy,game}=JSON.parse(document.getElementById('game-config').textContent);
@@ -13,6 +14,7 @@ const initialDraft=await savedDraft;
 config.experiment=game&&(new URLSearchParams(location.search).get('studio')==='1'||initialDraft?.mode==='paint');
 if(location.hostname!=='ghost-draw.luopeike.com')config.siteURL=new URL(location.pathname,location.origin).href;
 installIcons();
+initChromeEffects();
 const analytics=new WebAnalytics(config);analytics.start();
 document.getElementById('language').addEventListener('change',e=>{const url=new URL(e.target.value);url.search=location.search;location.assign(url);});
 for(const link of document.querySelectorAll('[data-store-link]'))link.addEventListener('click',()=>analytics.track('app_store_click',{kind:'app'}));
@@ -29,7 +31,7 @@ document.getElementById('privacy-button').addEventListener('click',()=>{
 if(game)await startGame();
 
 async function startGame(){
-  const drawing=new BlindDrawing(),canvas=document.getElementById('drawing-canvas'),cursor=document.getElementById('cursor'),title=document.getElementById('drawing-title'),status=document.getElementById('canvas-status'),actions=document.getElementById('drawing-actions');
+  const drawing=new BlindDrawing(),canvas=document.getElementById('drawing-canvas'),cursor=document.getElementById('cursor'),title=document.getElementById('drawing-title'),status=document.getElementById('canvas-status'),actions=document.getElementById('drawing-actions'),studioBand=document.getElementById('play-studio');
   const catalog=await fetch(`/content/challenges/${config.locale}.json`).then(r=>r.json());
   const prompts=[...(catalog.curatedChallenges || []),...catalog.challenges,...(catalog.legacyChallenges || [])];
   const sharing=new Sharing(config,copy,storage,analytics);
@@ -44,11 +46,12 @@ async function startGame(){
     sizePicker.addEventListener('focusout',e=>{if(compactTools.matches&&!sizePicker.contains(e.relatedTarget))sizePicker.open=false;});
     document.addEventListener('pointerdown',e=>{if(compactTools.matches&&!sizePicker.contains(e.target))sizePicker.open=false;});
   }
-  const library=new Library(config,copy,storage,analytics,sharing,async(id,customTitle)=>{
+  const openChallenge=async(id,customTitle)=>{
     const challenge=prompts.find(p=>p.id===id);if(!await canReset())return;
     if(challenge)reset('featured',challenge);else{reset('free');title.value=customTitle||'';}
     tab('draw');analytics.track('challenge_start',{mode:challenge?'featured':'free'});
-  },prompts);
+  };
+  const library=new Library(config,copy,storage,analytics,sharing,openChallenge,prompts);
   if(config.experiment){
     document.body.classList.add('studio-experiment');
     const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);
@@ -70,7 +73,7 @@ async function startGame(){
     const b=button(label,()=>{tool=key;for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b));},{symbol,iconOnly:true});b.setAttribute('aria-pressed',String(key==='pen'));document.getElementById('tool-options').append(b);
   }
   for(const [key,value] of Object.entries(COLORS)){
-    const b=button(copy.colors?.[key]||key,()=>{color=key;for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b));},{iconOnly:true});b.className='swatch';b.style.setProperty('--swatch',value);b.setAttribute('aria-pressed',String(key===color));document.getElementById('color-options').append(b);
+    const b=button(copy.colors?.[key]||key,()=>{color=key;if(studioBand)studioBand.style.setProperty('--studio-accent',value);for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b));},{iconOnly:true});b.className='swatch';b.style.setProperty('--swatch',value);b.setAttribute('aria-pressed',String(key===color));document.getElementById('color-options').append(b);
   }
   function display(){
     const revealed=drawing.state==='revealed',busy=drawing.state==='revealing';
@@ -137,8 +140,18 @@ async function startGame(){
     }
     const playback=new BlindDrawing();playback.restore(drawing.strokes.flatMap(compatibleStrokes));
     const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?100:replayDuration(playback.pointCount);
-    function frame(now){const progress=Math.min(1,(now-start)/duration);renderArtwork(canvas,{canvas:SOURCE_SIZE,strokes:playback.visible(Math.floor(playback.pointCount*progress))},{fit:1});
-      if(progress<1)animation=requestAnimationFrame(frame);else{drawing.state='revealed';playing=false;render();display();if(first){analytics.track('reveal_complete',{mode});sharing.showResult(record);}}
+    function frame(now){
+      const progress=Math.min(1,(now-start)/duration);
+      const vis=playback.visible(Math.floor(playback.pointCount*progress));
+      renderArtwork(canvas,{canvas:SOURCE_SIZE,strokes:vis},{fit:1});
+      if(progress<1){
+        const tip=vis.at(-1)?.points.at(-1);
+        if(tip)drawGhostCursor(canvas.getContext('2d'),tip.x,tip.y,0.95);
+        animation=requestAnimationFrame(frame);
+      }else{
+        drawing.state='revealed';playing=false;render();display();
+        if(first){analytics.track('reveal_complete',{mode});sharing.showResult(record);}
+      }
     }
     animation=requestAnimationFrame(frame);
   }
@@ -150,6 +163,7 @@ async function startGame(){
   for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>tab(b.dataset.tab));
   library.renderFeatured(document.getElementById('featured-preview'),2);
   reset(config.experiment?'paint':'free',null,false);
+  initHeroAndShowcase(library,prompts,copy,openChallenge,()=>tab('featured'));
   // Load before offering recovery; never silently switch a new day to an old prompt.
   // reset() above must not remove an existing draft before this read.
   const draft=initialDraft;
